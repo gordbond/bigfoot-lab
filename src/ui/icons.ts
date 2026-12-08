@@ -1,0 +1,57 @@
+import { pixelArt } from './dom';
+
+const ORANGE = '#f5a623';
+const CYAN = '#4fc3d9';
+const GREEN = '#8fd14f';
+const DARK_GREEN = '#2f7a3a';
+const RED = '#f0553a';
+const CREAM = '#f2e8c9';
+const BROWN = '#6b4a2f';
+
+export const footprintIcon = (): SVGSVGElement =>
+  pixelArt(
+    [
+      '.x.x.x.x.x..',
+      '............',
+      '.xxxxxxxx...',
+      'xxxxxxxxxx..',
+      'xxxxxxxxxx..',
+      'xxxxxxxxx...',
+      '.xxxxxxxx...',
+      '..xxxxxxx...',
+      '..xxxxxxx...',
+      '..xxxxxxx...',
+      '..xxxxxxxx..',
+      '..xxxxxxxxx.',
+      '..xxxxxxxxx.',
+      '...xxxxxxx..',
+    ],
+    6,
+    { x: ORANGE },
+  );
+
+export const listenIcon = (): SVGSVGElement =>
+  pixelArt(['....c....', '....c....', '..c.c....', '..c.c.c..', 'c.c.c.c.c', 'c.c.c.c.c', 'c.c.c.c.c'], 8, { c: CYAN });
+
+export const treeIcon = (): SVGSVGElement =>
+  pixelArt(
+    ['....g....', '...ggg...', '..ggggg..', '...ggg...', '..ggggg..', '.ggggggg.', '..ggggg..', '.ggggggg.', 'ggggggggg', '....b....', '....b....'],
+    6,
+    { g: GREEN, d: DARK_GREEN, b: BROWN },
+  );
+
+export const compassIcon = (): SVGSVGElement =>
+  pixelArt(['..rrrrr..', '.r.....r.', 'r...r...r', 'r..rwr..r', 'r..rwr..r', 'r...w...r', '.r.....r.', '..rrrrr..'], 8, {
+    r: RED,
+    w: CREAM,
+  });
+
+export const micIcon = (): SVGSVGElement =>
+  pixelArt(['..www..', '.wwwww.', '.wwwww.', '.wwwww.', 'w.www.w', 'w.www.w', '.wwwww.', '...w...', '..www..'], 6, { w: CREAM });
+
+export const creatureArt = (): SVGSVGElement =>
+  pixelArt(
+    ['...kkkkk...', '..kkkkkkk..', '..kekkkek..', '..kkkkkkk..', '.kkkkkkkkk.', 'kkkkkkkkkkk', 'kkkkkkkkkkk', 'kk.kkkkk.kk', 'kk.kkkkk.kk', '...kk.kk...', '...kk.kk...', '..kkk.kkk..'],
+    14,
+    { k: '#0f2a1c', e: ORANGE },
+  );

@@ -1,0 +1,48 @@
+[
+  {
+    "name": "clear print: strong, sharp, right size",
+    "traits": [
+      { "id": "edge", "value": 0.9, "high": "Sharp, clear edges", "low": "Soft, blurry edges" },
+      { "id": "shape", "value": 0.8, "high": "Toe and heel shapes", "low": "No clear toe or heel" },
+      { "id": "scale", "value": 0.7, "high": "A big foot size", "low": "A small foot size" }
+    ],
+    "weights": { "edge": 2, "shape": 2, "scale": 1 },
+    "ruleOuts": [],
+    "percent": 82,
+    "reasons": ["Sharp, clear edges", "Toe and heel shapes", "A big foot size"]
+  },
+  {
+    "name": "owl-like hoot: a clear tone, but an owl rule-out",
+    "traits": [
+      { "id": "tonal", "value": 0.9, "high": "A clear, steady tone", "low": "A noisy sound" },
+      { "id": "pitch", "value": 0.3, "high": "A deep pitch", "low": "A high pitch" },
+      { "id": "contour", "value": 0.5, "high": "Rises and falls", "low": "Stays flat" }
+    ],
+    "weights": {},
+    "ruleOuts": [{ "id": "owl", "strength": 1, "penalty": 0.5, "reason": "Sounds a lot like an owl" }],
+    "percent": 28,
+    "reasons": ["Sounds a lot like an owl", "A clear, steady tone", "A high pitch"]
+  },
+  {
+    "name": "nothing there: the floor, not zero",
+    "traits": [
+      { "id": "a", "value": 0, "high": "A", "low": "Nothing here" },
+      { "id": "b", "value": 0, "high": "B", "low": "Still nothing" }
+    ],
+    "weights": { "a": 1, "b": 1 },
+    "ruleOuts": [],
+    "percent": 2,
+    "reasons": ["Nothing here", "Still nothing"]
+  },
+  {
+    "name": "everything maxed: the ceiling, not 100",
+    "traits": [
+      { "id": "a", "value": 1, "high": "Perfect", "low": "A" },
+      { "id": "b", "value": 1, "high": "Also perfect", "low": "B" }
+    ],
+    "weights": { "a": 1, "b": 1 },
+    "ruleOuts": [],
+    "percent": 97,
+    "reasons": ["Perfect", "Also perfect"]
+  }
+]
