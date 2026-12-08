@@ -1,0 +1,159 @@
+:root {
+  --bg: #0b1410;
+  --panel: #13221b;
+  --line: #24402f;
+  --text: #e8f2e8;
+  --dim: #8fa89a;
+  --green: #6fcf3f;
+  --orange: #f5a623;
+  --red: #f0553a;
+  --blue: #4fc3d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 16px;
+  line-height: 1.4;
+  touch-action: manipulation;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  margin: 8px 0 0;
+  color: var(--orange);
+  font-size: 28px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.sub,
+.hint,
+.intro,
+.summary {
+  color: var(--dim);
+  margin: 6px 0;
+}
+
+.cards {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.card {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.badge {
+  flex: none;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.badge.pass {
+  color: var(--bg);
+  background: var(--green);
+}
+
+.badge.fail {
+  color: var(--bg);
+  background: var(--red);
+}
+
+.badge.warn {
+  color: var(--bg);
+  background: var(--orange);
+}
+
+.badge.info {
+  color: var(--bg);
+  background: var(--blue);
+}
+
+.badge.running {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+.big {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--orange);
+  color: var(--bg);
+  font: inherit;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.big:disabled {
+  opacity: 0.5;
+}
+
+.preview-video,
+.preview-canvas {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  margin-top: 10px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: #000;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.out:empty {
+  display: none;
+}
+
+.report {
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  user-select: text;
+  -webkit-user-select: text;
+}
