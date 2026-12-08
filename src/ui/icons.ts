@@ -79,3 +79,15 @@ export const grassIcon = (): SVGSVGElement =>
 
 export const snowIcon = (): SVGSVGElement =>
   pixelArt(['...c...c...', '.c..c.c..c.', '..c.ccc.c..', '....ccc....', 'ccccccccccc', '....ccc....', '..c.ccc.c..', '.c..c.c..c.', '...c...c...'], 5, { c: '#cfe9f5' });
+
+export const waterIcon = (): SVGSVGElement =>
+  pixelArt(['...c...', '...c...', '..ccc..', '.ccccc.', 'ccccccc', 'ccwcccc', 'ccccccc', '.ccccc.', '..ccc..'], 5, { c: CYAN, w: '#e8f7fb' });
+
+export const foodIcon = (): SVGSVGElement =>
+  pixelArt(['....g...', '...gg...', '.rr.rr..', 'rrrrrrr.', 'rwrrrwr.', 'rrrrrrr.', '.rrrrr..'], 5, { r: RED, g: GREEN, w: '#ffd0c4' });
+
+export const rocksIcon = (): SVGSVGElement =>
+  pixelArt(['..ggg....', '.ggggg.gg', 'gggggggggg', 'ggdgggggdg', 'gggggggggg'], 5, { g: '#9aa4a0', d: '#6b7672' });
+
+export const quietIcon = (): SVGSVGElement =>
+  pixelArt(['..yyyy..', '.yyy....', 'yyy.....', 'yyy.....', 'yyy.....', '.yyy....', '..yyyy..'], 5, { y: '#f2e8c9' });

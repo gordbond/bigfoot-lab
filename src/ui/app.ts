@@ -1,8 +1,8 @@
 import { DEFAULT_SETTINGS, type Settings } from '../core/settings';
 import { loadSettings, saveSettings } from '../platform/store';
 import { watchForUpdate } from '../platform/update';
-import { captureScreen } from './capture';
 import { compassScreen } from './compass';
+import { habitatScreen } from './habitat';
 import { listenScreen } from './listen';
 import { printsScreen, trackScreen } from './track';
 import { notesScreen } from './notes';
@@ -53,7 +53,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
         compass: () => compassScreen(app),
         notes: () => notesScreen(app),
         listen: () => listenScreen(app),
-        capture: () => captureScreen(app, arg === 'habitat' ? 'habitat' : 'track'),
+        habitat: () => habitatScreen(app),
         track: () => trackScreen(app),
         prints: () => printsScreen(app),
       };
