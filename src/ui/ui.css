@@ -507,3 +507,289 @@ html {
     animation: none;
   }
 }
+
+/* ---- compass ---- */
+.lab-bar-red {
+  border-bottom-color: var(--red);
+  color: var(--red);
+}
+
+.lab-compass-ask {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.lab-compass-ask[hidden],
+.lab-compass-live[hidden],
+.lab-calibrate[hidden] {
+  display: none;
+}
+
+.lab-compass-live {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: 0 1rem 1rem;
+}
+
+.lab-dial-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lab-marker {
+  width: 0;
+  height: 0;
+  margin-top: 0.8rem;
+  border-left: 0.7rem solid transparent;
+  border-right: 0.7rem solid transparent;
+  border-top: 1.1rem solid var(--orange);
+}
+
+.lab-dial {
+  position: relative;
+  flex: none;
+  width: min(74vw, 38vh);
+  height: min(74vw, 38vh);
+  margin-top: 0.3rem;
+  border: 6px solid var(--cream);
+  border-radius: 50%;
+  background: #08130e;
+}
+
+.lab-dial-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.lab-tick,
+.lab-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lab-tick::before {
+  content: '';
+  position: absolute;
+  top: 2%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 4%;
+  background: var(--dim);
+}
+
+.lab-tick-big::before {
+  height: 8%;
+  width: 3px;
+  background: var(--cream);
+}
+
+.lab-mark span {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--cream);
+}
+
+.lab-mark .lab-mark-n {
+  color: var(--red);
+}
+
+.lab-needle {
+  position: absolute;
+  top: 24%;
+  left: calc(50% - 0.7rem);
+  width: 1.4rem;
+  height: 52%;
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-needle i {
+  flex: 1;
+  display: block;
+}
+
+.lab-needle-n {
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.lab-needle-s {
+  background: var(--cream);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.lab-readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  max-width: 24rem;
+  margin-top: 0.7rem;
+  text-align: center;
+  row-gap: 0.3rem;
+}
+
+.lab-facing,
+.lab-level-text {
+  font-size: 0.55rem;
+  color: var(--dim);
+}
+
+.lab-facing {
+  grid-column: 1;
+}
+
+.lab-point {
+  grid-column: 1;
+  font-size: 2.2rem;
+}
+
+.lab-degrees {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 1.4rem;
+  color: var(--orange);
+}
+
+.lab-level-text {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.lab-level {
+  grid-column: 2;
+  grid-row: 4;
+  position: relative;
+  width: 4.2rem;
+  height: 4.2rem;
+  margin: 0 auto;
+  border: 4px solid var(--dim);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab-level-dot {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.lab-level-dot.level {
+  background: var(--green);
+}
+
+.lab-calibrate {
+  grid-column: 1;
+  grid-row: 3 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lab-calibrate .lab-small {
+  width: 100%;
+  margin: 0.4rem 0 0;
+  font-size: 0.5rem;
+  line-height: 1.6;
+}
+
+.lab-fig8 {
+  position: relative;
+  width: 5rem;
+  height: 2.4rem;
+}
+
+.lab-fig8-x {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: lab-fig8-x 3s ease-in-out infinite alternate;
+}
+
+.lab-fig8-y {
+  position: absolute;
+  top: calc(50% - 0.4rem);
+  left: calc(50% - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: lab-fig8-y 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes lab-fig8-x {
+  from {
+    transform: translateX(-1.6rem);
+  }
+  to {
+    transform: translateX(1.6rem);
+  }
+}
+
+@keyframes lab-fig8-y {
+  from {
+    transform: translateY(-0.9rem);
+  }
+  to {
+    transform: translateY(0.9rem);
+  }
+}
+
+@media (orientation: landscape) {
+  .lab-compass-live {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 0 1.5rem;
+  }
+
+  .lab-dial-wrap {
+    grid-row: 1 / span 3;
+  }
+
+  .lab-dial {
+    width: min(62vh, 44vw);
+    height: min(62vh, 44vw);
+  }
+
+  .lab-compass-live > .lab-btn {
+    grid-column: 2;
+    min-height: 3rem;
+    width: 100%;
+  }
+
+  .lab-readout {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-fig8-x,
+  .lab-fig8-y {
+    animation: none;
+  }
+}
