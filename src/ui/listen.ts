@@ -1,22 +1,15 @@
 import { type FrameFeatures } from '../core/audio_features';
-import { EventDetector, SAVE_PERCENT, type EventScore } from '../core/listener';
-import { isPermissionError, isQuotaError } from '../core/notes';
+import { EventDetector, STRONG_PERCENT, type EventScore } from '../core/listener';
+import { isPermissionError } from '../core/notes';
 import { formatPercent, verdictText } from '../core/probability';
-import { FrameStream, SampleRing } from '../core/stream';
-import { encodeWav16, resample } from '../core/wav';
+import { FrameStream } from '../core/stream';
 import { pushLevel } from '../core/waveform';
-import { saveClip } from '../platform/clips';
 import { startListening, type Listening } from '../platform/listening';
 import { el } from './dom';
 import type { App } from './screens';
 
-const RING_SECONDS = 20;
-const PRE_ROLL_MS = 1000;
-const POST_ROLL_MS = 300;
-const MIN_SAVE_GAP_MS = 10000;
 const HOLD_RESULT_MS = 15000;
 const LIVE_EVERY_FRAMES = 20;
-const CLIP_RATE = 16000;
 const BAR_WIDTH = 5;
 const BAR_GAP = 2;
 const COLUMN_PX = 2;
@@ -51,35 +44,29 @@ export function listenScreen(app: App): HTMLElement {
   middle.append(radar, dial);
 
   const reasons = el('ul', 'lab-reasons');
-  const chip = el('div', 'lab-clip-chip', 'CLIP SAVED');
-  chip.hidden = true;
   const message = el('p', 'lab-listen-msg');
   message.setAttribute('role', 'alert');
   const toggle = el('button', 'lab-btn green lab-listen-btn', 'START LISTENING');
   toggle.type = 'button';
 
-  screen.append(bar, spec, wave, middle, reasons, chip, message, toggle);
+  screen.append(bar, spec, wave, middle, reasons, message, toggle);
 
   // ---- state ----
   let listening: Listening | null = null;
   let starting = false;
-  let ring: SampleRing | null = null;
   let stream: FrameStream | null = null;
   let detector = new EventDetector();
   let history: number[] = [];
   let frameCount = 0;
-  let lastSaveAt = -1e9;
   let holdUntil = 0;
   let rafId = 0;
-  let chipTimer = 0;
-  let saving = false;
 
   const showScore = (score: EventScore, final: boolean): void => {
     percent.textContent = formatPercent(score.percent);
     label.textContent = score.label;
     verdict.textContent = verdictText(score.percent);
     reasons.replaceChildren(...score.reasons.slice(0, 4).map((reason) => el('li', undefined, reason)));
-    screen.classList.toggle('lab-hit', score.percent >= SAVE_PERCENT);
+    screen.classList.toggle('lab-hit', score.percent >= STRONG_PERCENT);
     if (final) holdUntil = performance.now() + HOLD_RESULT_MS;
   };
 
@@ -89,15 +76,6 @@ export function listenScreen(app: App): HTMLElement {
     verdict.textContent = '';
     reasons.replaceChildren();
     screen.classList.remove('lab-hit');
-  };
-
-  const flashChip = (text: string): void => {
-    chip.textContent = text;
-    chip.hidden = false;
-    window.clearTimeout(chipTimer);
-    chipTimer = window.setTimeout(() => {
-      chip.hidden = true;
-    }, 5000);
   };
 
   // ---- drawing ----
@@ -161,29 +139,8 @@ export function listenScreen(app: App): HTMLElement {
   };
 
   // ---- the listening pipeline ----
-  const saveEventClip = async (startMs: number, endMs: number, score: EventScore): Promise<void> => {
-    if (!ring || saving) return;
-    const samples = ring.slice(startMs - PRE_ROLL_MS, endMs + POST_ROLL_MS);
-    if (samples.length === 0 || !listening) return;
-    saving = true;
-    try {
-      const wav = encodeWav16(resample(samples, listening.sampleRate, CLIP_RATE), CLIP_RATE);
-      const saved = await saveClip(new Blob([wav], { type: 'audio/wav' }), score.percent, score.label, endMs - startMs);
-      flashChip(saved ? 'CLIP SAVED' : 'CLIPS FULL');
-    } catch (err) {
-      message.textContent = isQuotaError(err) ? 'NO ROOM LEFT TO SAVE CLIPS.' : `COULD NOT SAVE A CLIP: ${err instanceof Error ? err.message : String(err)}`;
-    } finally {
-      saving = false;
-    }
-  };
-
-  const onEvent = (event: { startMs: number; endMs: number; score: EventScore }): void => {
+  const onEvent = (event: { score: EventScore }): void => {
     showScore(event.score, true);
-    const now = performance.now();
-    if (event.score.percent >= SAVE_PERCENT && now - lastSaveAt >= MIN_SAVE_GAP_MS) {
-      lastSaveAt = now;
-      void saveEventClip(event.startMs, event.endMs, event.score);
-    }
   };
 
   const onFrame = (frame: FrameFeatures): void => {
@@ -234,7 +191,6 @@ export function listenScreen(app: App): HTMLElement {
       holdUntil = 0;
       const created = await startListening(
         (samples) => {
-          ring?.push(samples);
           stream?.push(samples);
         },
         (reason) => {
@@ -247,7 +203,6 @@ export function listenScreen(app: App): HTMLElement {
           }
         },
       );
-      ring = new SampleRing(created.sampleRate, RING_SECONDS);
       stream = new FrameStream(created.sampleRate, onFrame);
       listening = created;
       setListeningUi(true);
@@ -278,7 +233,6 @@ export function listenScreen(app: App): HTMLElement {
 
   app.onLeave(() => {
     document.removeEventListener('visibilitychange', onHidden);
-    window.clearTimeout(chipTimer);
     stopListening();
   });
 

@@ -1104,19 +1104,6 @@ html {
   color: var(--green);
 }
 
-.lab-clip-chip {
-  flex: none;
-  margin-top: 0.4rem;
-  padding: 0.5rem 0.8rem;
-  border: 3px solid var(--green);
-  color: var(--green);
-  font-size: 0.6rem;
-}
-
-.lab-clip-chip[hidden] {
-  display: none;
-}
-
 .lab-listen-msg {
   flex: none;
   min-height: 2rem;

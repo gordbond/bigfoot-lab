@@ -17,8 +17,8 @@ const KEEP_ABOVE_FLOOR_DB = 6;
 const ABSOLUTE_MIN_DB = -60;
 const PRE_FRAMES = 3;
 
-/** Events scoring at least this are worth saving as a clip. */
-export const SAVE_PERCENT = 45;
+/** Readings at or above this are highlighted on screen. */
+export const STRONG_PERCENT = 45;
 /** Below this the reading is just noise, not worth a profile name. */
 const NAMED_PERCENT = 20;
 

@@ -3,8 +3,8 @@ import { nameWithSuffix } from '../core/notes';
 // One IndexedDB database for everything the app keeps. Each module that needs
 // a new store bumps VERSION and adds it to STORES; existing data is untouched.
 const DB_NAME = 'bigfoot-lab';
-const VERSION = 3;
-export const STORES = ['settings', 'notes', 'clips'] as const;
+const VERSION = 4;
+export const STORES = ['settings', 'notes'] as const;
 export type StoreName = (typeof STORES)[number];
 
 export function openDb(): Promise<IDBDatabase> {
@@ -14,6 +14,11 @@ export function openDb(): Promise<IDBDatabase> {
       const db = request.result;
       for (const name of STORES) {
         if (!db.objectStoreNames.contains(name)) db.createObjectStore(name);
+      }
+      // Stores that are no longer used are removed so their data does not take up space
+      // (version 3 briefly had a "clips" store for saved listening sounds).
+      for (const name of Array.from(db.objectStoreNames)) {
+        if (!(STORES as readonly string[]).includes(name)) db.deleteObjectStore(name);
       }
     };
     request.onsuccess = () => resolve(request.result);

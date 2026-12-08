@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { framesFromSamples } from '../src/core/audio_features';
-import { EventDetector, SAVE_PERCENT, detectEvents, scoreEvent } from '../src/core/listener';
+import { EventDetector, STRONG_PERCENT, detectEvents, scoreEvent } from '../src/core/listener';
 import type { FrameFeatures } from '../src/core/audio_features';
 import { PROB_MAX, PROB_MIN } from '../src/core/probability';
 import { SAMPLE_RATE, coyote, knocks, owl, silence, voice, whoop, wind } from './synth';
@@ -55,10 +55,10 @@ describe('scoring order (stand-ins; real fixtures still to be tested)', () => {
     expect(best(whoop()).top?.score.reasons.length).toBeGreaterThan(0);
   });
 
-  it('only whoops and knocks reach the save threshold', () => {
-    expect(score(whoop)).toBeGreaterThanOrEqual(SAVE_PERCENT);
-    expect(score(knocks)).toBeGreaterThanOrEqual(SAVE_PERCENT);
-    for (const make of [wind, voice, owl, coyote]) expect(score(make)).toBeLessThan(SAVE_PERCENT);
+  it('only whoops and knocks reach the strong threshold', () => {
+    expect(score(whoop)).toBeGreaterThanOrEqual(STRONG_PERCENT);
+    expect(score(knocks)).toBeGreaterThanOrEqual(STRONG_PERCENT);
+    for (const make of [wind, voice, owl, coyote]) expect(score(make)).toBeLessThan(STRONG_PERCENT);
   });
 });
 
