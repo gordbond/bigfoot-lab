@@ -45,3 +45,14 @@ export function isPermissionError(err: unknown): boolean {
   const name = typeof err === 'object' && err !== null ? (err as { name?: unknown }).name : undefined;
   return name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError';
 }
+
+/** Moves through the notes one at a time and stops at either end (no wrap-around). */
+export function stepIndex(index: number, delta: number, length: number): number {
+  if (length <= 0) return 0;
+  return Math.min(length - 1, Math.max(0, index + delta));
+}
+
+/** "LAST NOTE" for the newest one, otherwise "NOTE 2 OF 5". */
+export function noteTitle(index: number, length: number): string {
+  return index >= length - 1 ? 'LAST NOTE' : `NOTE ${index + 1} OF ${length}`;
+}

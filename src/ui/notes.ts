@@ -4,14 +4,16 @@ import {
   clockFromIso,
   isPermissionError,
   isQuotaError,
+  noteTitle,
   recTime,
   shortDuration,
+  stepIndex,
 } from '../core/notes';
 import { levelFromBytes, pushLevel } from '../core/waveform';
-import { noteSummary, saveNote, type StoredNote } from '../platform/notes';
+import { getNote, noteKeys, saveNote, type StoredNote } from '../platform/notes';
 import { startRecording, type ActiveRecording } from '../platform/recorder';
 import { el } from './dom';
-import { micIcon, playIcon, stopIcon } from './icons';
+import { arrowIcon, micIcon, playIcon, stopIcon } from './icons';
 import type { App } from './screens';
 
 const BAR_WIDTH = 6;
@@ -37,11 +39,21 @@ export function notesScreen(app: App): HTMLElement {
   message.setAttribute('role', 'alert');
 
   const last = el('div', 'lab-last');
+  const lastText = el('div', 'lab-last-text');
+  const controls = el('div', 'lab-last-controls');
+  const older = el('button', 'lab-step');
+  older.type = 'button';
+  older.setAttribute('aria-label', 'Older note');
+  older.append(arrowIcon('left'));
+  const newer = el('button', 'lab-step');
+  newer.type = 'button';
+  newer.setAttribute('aria-label', 'Newer note');
+  newer.append(arrowIcon('right'));
   const play = el('button', 'lab-play');
   play.type = 'button';
-  play.setAttribute('aria-label', 'Play the last note');
-  const lastText = el('div', 'lab-last-text');
-  last.append(play, lastText);
+  play.setAttribute('aria-label', 'Play this note');
+  controls.append(older, play, newer);
+  last.append(lastText, controls);
   last.hidden = true;
 
   screen.append(bar, record, recStatus, canvas, message, last);
@@ -55,6 +67,8 @@ export function notesScreen(app: App): HTMLElement {
   let clock = 0;
   let audio: HTMLAudioElement | null = null;
   let audioUrl = '';
+  let keys: string[] = [];
+  let index = 0;
   let lastNote: StoredNote | null = null;
 
   const setRecordFace = (mode: 'idle' | 'recording'): void => {
@@ -81,18 +95,38 @@ export function notesScreen(app: App): HTMLElement {
     setPlayFace(false);
   };
 
-  const refreshSummary = async (): Promise<void> => {
-    const summary = await noteSummary();
-    lastNote = summary.last;
-    count.textContent = `${summary.count} ${summary.count === 1 ? 'NOTE' : 'NOTES'}`;
+  const showNote = async (): Promise<void> => {
+    lastNote = keys.length > 0 ? await getNote(keys[index] ?? '') : null;
+    count.textContent = `${keys.length} ${keys.length === 1 ? 'NOTE' : 'NOTES'}`;
     last.hidden = lastNote === null;
+    older.disabled = index <= 0;
+    newer.disabled = index >= keys.length - 1;
     if (lastNote) {
       lastText.replaceChildren(
-        el('div', 'lab-last-title', 'LAST NOTE'),
-        el('div', 'lab-last-detail', `${clockFromIso(lastNote.createdAt)} · ${shortDuration(lastNote.durationMs)}`),
+        el('div', 'lab-last-title', noteTitle(index, keys.length)),
+        el('div', 'lab-last-detail', `${clockFromIso(lastNote.createdAt)} \u00b7 ${shortDuration(lastNote.durationMs)}`),
       );
     }
   };
+
+  /** Reloads the list; `newest` jumps to the latest note (after saving one, and on opening). */
+  const refreshNotes = async (newest: boolean): Promise<void> => {
+    keys = await noteKeys();
+    index = newest ? Math.max(0, keys.length - 1) : stepIndex(index, 0, keys.length);
+    await showNote();
+  };
+
+  const step = (delta: number): void => {
+    const next = stepIndex(index, delta, keys.length);
+    if (next === index) return;
+    stopPlayback();
+    index = next;
+    showNote().catch((err: unknown) => {
+      message.textContent = failMessage(err);
+    });
+  };
+  older.addEventListener('click', () => step(-1));
+  newer.addEventListener('click', () => step(1));
 
   // ---- waveform ----
   const drawWave = (): void => {
@@ -149,7 +183,7 @@ export function notesScreen(app: App): HTMLElement {
       } else {
         await saveNote(result.blob, result.mime, result.durationMs);
         message.textContent = reason ?? 'SAVED!';
-        await refreshSummary();
+        await refreshNotes(true);
       }
     } catch (err) {
       message.textContent = failMessage(err);
@@ -222,7 +256,7 @@ export function notesScreen(app: App): HTMLElement {
     if (state === 'recording') void finish().catch((err: unknown) => console.error(err));
   });
 
-  refreshSummary().catch((err: unknown) => {
+  refreshNotes(true).catch((err: unknown) => {
     message.textContent = failMessage(err);
   });
   return screen;

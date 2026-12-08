@@ -14,11 +14,6 @@ export interface StoredNote {
   blob: Blob;
 }
 
-export interface NoteSummary {
-  count: number;
-  last: StoredNote | null;
-}
-
 function request<T>(req: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
     req.onsuccess = () => resolve(req.result);
@@ -58,14 +53,22 @@ export async function saveNote(blob: Blob, mime: string, durationMs: number, now
   }
 }
 
-export async function noteSummary(): Promise<NoteSummary> {
+/** Every note's key, oldest first (keys are timestamp names, so they sort in time order). */
+export async function noteKeys(): Promise<string[]> {
   const db = await openDb();
   try {
-    const store = db.transaction(STORE, 'readonly').objectStore(STORE);
-    const count = await request(store.count());
-    // Keys are timestamp names, so the last key is the newest note.
-    const cursor = await request(store.openCursor(null, 'prev'));
-    return { count, last: cursor ? (cursor.value as StoredNote) : null };
+    const keys = await request(db.transaction(STORE, 'readonly').objectStore(STORE).getAllKeys());
+    return keys.map(String);
+  } finally {
+    db.close();
+  }
+}
+
+export async function getNote(key: string): Promise<StoredNote | null> {
+  const db = await openDb();
+  try {
+    const note = await request(db.transaction(STORE, 'readonly').objectStore(STORE).get(key));
+    return note === undefined ? null : (note as StoredNote);
   } finally {
     db.close();
   }

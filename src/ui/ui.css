@@ -869,17 +869,44 @@ html {
 .lab-last {
   flex: none;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 0.8rem;
   width: calc(100% - 2rem);
   margin: auto 0 1rem;
-  padding: 0.7rem;
+  padding: 0.8rem;
   border: 3px solid #1d3328;
   background: var(--panel);
+  text-align: center;
 }
 
 .lab-last[hidden] {
   display: none;
+}
+
+.lab-last-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lab-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 10px;
+  border: 3px solid var(--dim);
+  background: var(--panel);
+}
+
+.lab-step:disabled {
+  opacity: 0.3;
+}
+
+.lab-step:not(:disabled):active {
+  filter: brightness(1.5);
 }
 
 .lab-play {

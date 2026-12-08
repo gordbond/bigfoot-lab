@@ -6,8 +6,10 @@ import {
   isPermissionError,
   isQuotaError,
   nameWithSuffix,
+  noteTitle,
   recTime,
   shortDuration,
+  stepIndex,
   timestampName,
 } from '../src/core/notes';
 import { levelFromBytes, pushLevel } from '../src/core/waveform';
@@ -105,5 +107,26 @@ describe('waveform', () => {
     expect(pushLevel([], 5, 3)).toEqual([1]);
     expect(pushLevel([], -1, 3)).toEqual([0]);
     expect(pushLevel([], NaN, 3)).toEqual([0]);
+  });
+});
+
+describe('stepping through notes', () => {
+  it('moves by one and stops at both ends', () => {
+    expect(stepIndex(2, -1, 5)).toBe(1);
+    expect(stepIndex(2, 1, 5)).toBe(3);
+    expect(stepIndex(0, -1, 5)).toBe(0);
+    expect(stepIndex(4, 1, 5)).toBe(4);
+  });
+
+  it('copes with no notes and with a stale index', () => {
+    expect(stepIndex(0, 1, 0)).toBe(0);
+    expect(stepIndex(9, 0, 3)).toBe(2);
+  });
+
+  it('titles the newest note "LAST NOTE" and the rest by position', () => {
+    expect(noteTitle(4, 5)).toBe('LAST NOTE');
+    expect(noteTitle(0, 1)).toBe('LAST NOTE');
+    expect(noteTitle(1, 5)).toBe('NOTE 2 OF 5');
+    expect(noteTitle(0, 12)).toBe('NOTE 1 OF 12');
   });
 });

@@ -61,3 +61,12 @@ export const playIcon = (): SVGSVGElement =>
 
 export const stopIcon = (colour = '#06100c'): SVGSVGElement =>
   pixelArt(['kkkkkk', 'kkkkkk', 'kkkkkk', 'kkkkkk', 'kkkkkk', 'kkkkkk'], 5, { k: colour });
+
+export const arrowIcon = (direction: 'left' | 'right'): SVGSVGElement =>
+  pixelArt(
+    direction === 'left'
+      ? ['...k', '..kk', '.kkk', 'kkkk', '.kkk', '..kk', '...k']
+      : ['k...', 'kk..', 'kkk.', 'kkkk', 'kkk.', 'kk..', 'k...'],
+    5,
+    { k: '#f2e8c9' },
+  );
