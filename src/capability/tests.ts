@@ -115,10 +115,12 @@ const storageTest: CapabilityTest = {
     }
     let db: IDBDatabase | null = null;
     let writtenMB = 0;
+    const chunks = 20;
     try {
+      await deleteDb(name); // clear anything an earlier aborted run left behind
       db = await openDb(name);
       const shared = new Uint8Array(10 * MB);
-      for (let i = 0; i < 200; i += 1) {
+      for (let i = 0; i < chunks; i += 1) {
         const header = new Uint8Array(8);
         new DataView(header.buffer).setUint32(0, i);
         await putValue(db, `chunk-${i}`, new Blob([header, shared]));
@@ -127,9 +129,12 @@ const storageTest: CapabilityTest = {
       detail.stoppedBecause = 'reached the 200 MB cap';
     } catch (err) {
       detail.stoppedBecause = errorDetail(err);
-    } finally {
-      db?.close();
+    }
+    db?.close();
+    try {
       await deleteDb(name);
+    } catch (err) {
+      detail.cleanupError = errorDetail(err);
     }
     detail.writtenMB = writtenMB;
     return { status: writtenMB >= 50 ? 'pass' : 'warn', detail };
