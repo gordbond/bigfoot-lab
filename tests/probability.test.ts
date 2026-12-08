@@ -91,6 +91,18 @@ describe('combine', () => {
     expect(combine(traits, {}).reasons).toHaveLength(4);
   });
 
+  it('marks each reason + (for) or ? (against), matching the reasons one for one', () => {
+    const traits: Trait[] = [
+      { id: 'a', value: 0.9, high: 'strong a', low: 'weak a' },
+      { id: 'b', value: 0.1, high: 'strong b', low: 'weak b' },
+    ];
+    const owl: RuleOut = { id: 'owl', strength: 1, penalty: 0.5, reason: 'owl' };
+    const result = combine(traits, {}, [owl]);
+    expect(result.reasons).toEqual(['owl', 'strong a', 'weak b']);
+    expect(result.marks).toEqual(['?', '+', '?']);
+    expect(result.marks).toHaveLength(result.reasons.length);
+  });
+
   describe('golden cases', () => {
     for (const item of golden) {
       it(item.name, () => {

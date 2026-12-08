@@ -3,8 +3,8 @@ import { nameWithSuffix } from '../core/notes';
 // One IndexedDB database for everything the app keeps. Each module that needs
 // a new store bumps VERSION and adds it to STORES; existing data is untouched.
 const DB_NAME = 'bigfoot-lab';
-const VERSION = 4;
-export const STORES = ['settings', 'notes'] as const;
+const VERSION = 5;
+export const STORES = ['settings', 'notes', 'prints'] as const;
 export type StoreName = (typeof STORES)[number];
 
 export function openDb(): Promise<IDBDatabase> {

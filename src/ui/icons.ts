@@ -70,3 +70,12 @@ export const arrowIcon = (direction: 'left' | 'right'): SVGSVGElement =>
     5,
     { k: '#f2e8c9' },
   );
+
+export const dirtIcon = (): SVGSVGElement =>
+  pixelArt(['....bbbb....', '..bbbbbbbb..', '.bbbbdbbbbb.', 'bbbbbbbbbbbb', 'bdbbbbbbdbbb'], 6, { b: '#a0693a', d: '#6b4a2f' });
+
+export const grassIcon = (): SVGSVGElement =>
+  pixelArt(['..g...g..g..', '..g..gg..g..', '.gg..gg.gg..', '.ggg.ggggg..', 'gggggggggggg'], 6, { g: GREEN });
+
+export const snowIcon = (): SVGSVGElement =>
+  pixelArt(['...c...c...', '.c..c.c..c.', '..c.ccc.c..', '....ccc....', 'ccccccccccc', '....ccc....', '..c.ccc.c..', '.c..c.c..c.', '...c...c...'], 5, { c: '#cfe9f5' });

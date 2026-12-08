@@ -32,6 +32,8 @@ export interface RuleOut {
 export interface ProbabilityResult {
   percent: number;
   reasons: string[];
+  /** For each reason: '+' if it counts for a print or sound, '?' if it counts against. */
+  marks: ('+' | '?')[];
 }
 
 const REASON_HIGH = 0.65;
@@ -61,29 +63,34 @@ export function combine(
 ): ProbabilityResult {
   let weighted = 0;
   let total = 0;
-  const strongest: { weight: number; text: string }[] = [];
+  const strongest: { weight: number; text: string; mark: '+' | '?' }[] = [];
   for (const trait of traits) {
     const raw = weights[trait.id] ?? 1;
     const weight = Number.isFinite(raw) && raw > 0 ? raw : 0;
     const value = unit(trait.value);
     weighted += value * weight;
     total += weight;
-    if (value >= REASON_HIGH) strongest.push({ weight, text: trait.high });
-    else if (value <= REASON_LOW) strongest.push({ weight, text: trait.low });
+    if (value >= REASON_HIGH) strongest.push({ weight, text: trait.high, mark: '+' });
+    else if (value <= REASON_LOW) strongest.push({ weight, text: trait.low, mark: '?' });
   }
 
   let score = total > 0 ? (weighted / total) * 100 : 0;
   const reasons: string[] = [];
+  const marks: ('+' | '?')[] = [];
   for (const ruleOut of ruleOuts) {
     const strength = unit(ruleOut.strength);
     score *= 1 - unit(ruleOut.penalty) * strength;
-    if (strength >= RULE_OUT_SHOWN) reasons.push(ruleOut.reason);
+    if (strength >= RULE_OUT_SHOWN) {
+      reasons.push(ruleOut.reason);
+      marks.push('?');
+    }
   }
   // Heaviest-weighted traits first; the sort is stable, so ties keep input order.
   strongest.sort((a, b) => b.weight - a.weight);
   reasons.push(...strongest.map((entry) => entry.text));
+  marks.push(...strongest.map((entry) => entry.mark));
 
-  return { percent: clampProbability(score), reasons: reasons.slice(0, MAX_REASONS) };
+  return { percent: clampProbability(score), reasons: reasons.slice(0, MAX_REASONS), marks: marks.slice(0, MAX_REASONS) };
 }
 
 /** Readings below this score end with "more evidence needed"; stronger ones don't. */

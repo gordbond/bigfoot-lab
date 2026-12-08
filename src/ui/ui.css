@@ -105,6 +105,10 @@ html {
   font-size: 0.8rem;
 }
 
+.lab-bar[hidden] {
+  display: none;
+}
+
 .lab-bar-title {
   letter-spacing: 1px;
 }
@@ -1104,6 +1108,11 @@ html {
   color: var(--green);
 }
 
+.lab-reasons li.doubt::before {
+  content: '? ';
+  color: var(--orange);
+}
+
 .lab-listen-msg {
   flex: none;
   min-height: 2rem;
@@ -1372,5 +1381,208 @@ html {
 
   .lab-cap-photo {
     max-height: 38vh;
+  }
+}
+
+/* ---- track scanner ---- */
+.lab-surfaces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  width: calc(100% - 2rem);
+  margin: 0.6rem auto 0.4rem;
+}
+
+.lab-surface {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 7.5rem;
+  border: 3px solid currentColor;
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 0.65rem;
+  transition: transform 0.08s, filter 0.08s;
+}
+
+.lab-surface-dirt {
+  color: #c98a52;
+}
+
+.lab-surface-grass {
+  color: var(--green);
+}
+
+.lab-surface-snow {
+  color: #cfe9f5;
+}
+
+.lab-surface:active {
+  transform: scale(0.95);
+  filter: brightness(1.4);
+}
+
+.lab-surface:disabled {
+  opacity: 0.5;
+}
+
+.lab-track {
+  align-items: center;
+}
+
+.lab-track > .lab-bar {
+  align-self: stretch;
+  width: 100%;
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.lab-track-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.lab-track-mark[hidden] {
+  display: none;
+}
+
+.lab-track-prompt {
+  min-height: 3.2rem;
+  margin: 0.8rem 1rem 0.5rem;
+  text-align: center;
+  font-size: 0.7rem;
+  line-height: 1.8;
+  color: var(--orange);
+}
+
+.lab-track-board {
+  position: relative;
+  width: calc(100% - 2rem);
+  border: 3px solid var(--orange);
+  background: #000;
+  line-height: 0;
+}
+
+.lab-track-canvas {
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.lab-track-sweep {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--green);
+  box-shadow: 0 0 14px 6px rgba(143, 209, 79, 0.7);
+  animation: lab-laser 1.3s ease-in-out 2 alternate;
+  pointer-events: none;
+}
+
+.lab-track-sweep[hidden] {
+  display: none;
+}
+
+.lab-track-controls {
+  display: flex;
+  gap: 0.6rem;
+  width: calc(100% - 2rem);
+  margin-top: 0.6rem;
+}
+
+.lab-small-btn {
+  flex: 1;
+  width: auto;
+  min-height: 3.2rem;
+  margin: 0;
+  font-size: 0.55rem;
+}
+
+.lab-small-btn:disabled {
+  opacity: 0.4;
+}
+
+.lab-small-btn[hidden] {
+  display: none;
+}
+
+.lab-track-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.lab-track-percent {
+  margin-top: 1.2rem;
+  font-size: 3.2rem;
+}
+
+.lab-track-verdict {
+  margin: 0.6rem 1.25rem 0;
+  text-align: center;
+  font-size: 0.6rem;
+  line-height: 1.8;
+  color: var(--green);
+}
+
+.lab-track-size {
+  margin: 0.8rem 1rem 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--orange);
+}
+
+.lab-track-reasons {
+  margin-top: 0.8rem;
+  min-height: 0;
+}
+
+.lab-track-notes {
+  margin: 0.4rem 1.25rem 0;
+  text-align: center;
+  font-size: 0.5rem;
+  line-height: 1.8;
+  color: var(--dim);
+}
+
+.lab-prints {
+  align-items: center;
+}
+
+.lab-prints > .lab-bar {
+  align-self: stretch;
+  width: 100%;
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.lab-prints-photo {
+  margin-top: 1rem;
+  max-height: 55vh;
+}
+
+@keyframes lab-laser {
+  from {
+    top: 0;
+  }
+  to {
+    top: calc(100% - 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-track-sweep {
+    animation: none;
+    top: 50%;
   }
 }

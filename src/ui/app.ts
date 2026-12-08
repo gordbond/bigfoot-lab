@@ -4,6 +4,7 @@ import { watchForUpdate } from '../platform/update';
 import { captureScreen } from './capture';
 import { compassScreen } from './compass';
 import { listenScreen } from './listen';
+import { printsScreen, trackScreen } from './track';
 import { notesScreen } from './notes';
 import {
   bootScreen,
@@ -53,6 +54,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
         notes: () => notesScreen(app),
         listen: () => listenScreen(app),
         capture: () => captureScreen(app, arg === 'habitat' ? 'habitat' : 'track'),
+        track: () => trackScreen(app),
+        prints: () => printsScreen(app),
       };
       root.replaceChildren(builders[screen]());
     },

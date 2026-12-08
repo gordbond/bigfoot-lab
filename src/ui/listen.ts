@@ -65,7 +65,7 @@ export function listenScreen(app: App): HTMLElement {
     percent.textContent = formatPercent(score.percent);
     label.textContent = score.label;
     verdict.textContent = verdictText(score.percent);
-    reasons.replaceChildren(...score.reasons.slice(0, 4).map((reason) => el('li', undefined, reason)));
+    reasons.replaceChildren(...score.reasons.slice(0, 4).map((reason, i) => el('li', score.marks[i] === '?' ? 'doubt' : undefined, reason)));
     screen.classList.toggle('lab-hit', score.percent >= STRONG_PERCENT);
     if (final) holdUntil = performance.now() + HOLD_RESULT_MS;
   };

@@ -11,6 +11,8 @@ import { tiltBubble } from '../core/heading';
 import { createBeeper, type Beeper } from '../platform/beep';
 import { captureBest, currentBrightness, startCamera, type Camera, type Shot } from '../platform/camera';
 import { requestOrientationAccess, watchOrientation } from '../platform/motion';
+import type { Surface } from '../core/track_analysis';
+import { dirtIcon, grassIcon, snowIcon } from './icons';
 import { el } from './dom';
 import type { App } from './screens';
 
@@ -26,9 +28,28 @@ const TEXT = {
   habitat: { title: 'HABITAT CAMERA', idle: 'POINT AT THE TREES, THEN TAP SHOOT', action: 'SHOOT', bar: 'lab-bar-green' },
 } as const;
 
-type Phase = 'start' | 'live' | 'coaching' | 'countdown' | 'shooting' | 'result';
+type Phase = 'start' | 'live' | 'coaching' | 'countdown' | 'shooting' | 'result' | 'custom';
 
-export function captureScreen(app: App, mode: CaptureMode): HTMLElement {
+export interface ShotContext {
+  shot: Shot;
+  /** The ground he picked, when the screen was asked to offer that choice. */
+  surface: Surface | null;
+  /** The whole screen, so the caller can put its own view in it. */
+  host: HTMLElement;
+  /** Goes back to the start (the caller must remove its own view first). */
+  again(): void;
+}
+
+export interface CaptureHooks {
+  /** Offer dirt / grass / snow instead of a plain START CAMERA button. */
+  surfaces?: boolean;
+  /** More buttons for the start panel. */
+  extraStart?: HTMLElement[];
+  /** Takes over once a photo is taken, instead of the plain "GOT IT" result. */
+  onShot?: (context: ShotContext) => void | Promise<void>;
+}
+
+export function captureScreen(app: App, mode: CaptureMode, hooks: CaptureHooks = {}): HTMLElement {
   const words = TEXT[mode];
   const screen = el('div', 'lab-screen lab-plain lab-capture');
   const close = el('button', 'lab-close', 'X');
@@ -40,10 +61,29 @@ export function captureScreen(app: App, mode: CaptureMode): HTMLElement {
 
   // ---- start panel (the tap that opens the camera) ----
   const startPanel = el('div', 'lab-cap-start');
-  const startText = el('p', 'lab-big', 'TAP TO TURN ON THE CAMERA');
+  const startPrompt = hooks.surfaces ? 'WHAT IS THE GROUND?' : 'TAP TO TURN ON THE CAMERA';
+  const startText = el('p', 'lab-big', startPrompt);
   const startButton = el('button', 'lab-btn green', 'START CAMERA');
   startButton.type = 'button';
-  startPanel.append(startText, startButton);
+  let surface: Surface | null = null;
+  const surfaceButtons: HTMLButtonElement[] = [];
+  if (hooks.surfaces) {
+    const row = el('div', 'lab-surfaces');
+    for (const [name, icon] of [['dirt', dirtIcon], ['grass', grassIcon], ['snow', snowIcon]] as const) {
+      const button = el('button', `lab-surface lab-surface-${name}`);
+      button.type = 'button';
+      button.append(icon(), el('span', undefined, name.toUpperCase()));
+      button.addEventListener('click', () => {
+        surface = name;
+        void begin();
+      });
+      surfaceButtons.push(button);
+      row.append(button);
+    }
+    startPanel.append(startText, row, ...(hooks.extraStart ?? []));
+  } else {
+    startPanel.append(startText, startButton);
+  }
 
   // ---- live view ----
   const live = el('div', 'lab-cap-live');
@@ -115,6 +155,7 @@ export function captureScreen(app: App, mode: CaptureMode): HTMLElement {
     startPanel.hidden = next !== 'start';
     live.hidden = !(next === 'live' || next === 'coaching' || next === 'countdown' || next === 'shooting');
     result.hidden = next !== 'result';
+    bar.hidden = next === 'custom';
     action.textContent = next === 'coaching' || next === 'countdown' ? 'CANCEL' : words.action;
     action.classList.toggle('red', next === 'coaching' || next === 'countdown');
     action.classList.toggle('green', !(next === 'coaching' || next === 'countdown'));
@@ -155,6 +196,20 @@ export function captureScreen(app: App, mode: CaptureMode): HTMLElement {
   };
 
   const showResult = async (shot: Shot): Promise<void> => {
+    if (hooks.onShot) {
+      releaseCamera();
+      setPhase('custom');
+      await hooks.onShot({
+        shot,
+        surface,
+        host: screen,
+        again: () => {
+          message.textContent = '';
+          setPhase('start');
+        },
+      });
+      return;
+    }
     const blob = await new Promise<Blob | null>((resolve) => shot.canvas.toBlob(resolve, 'image/jpeg', 0.9));
     if (!blob) throw new Error('the picture could not be made');
     if (photoUrl) URL.revokeObjectURL(photoUrl);
@@ -243,6 +298,7 @@ export function captureScreen(app: App, mode: CaptureMode): HTMLElement {
     message.textContent = '';
     startButton.disabled = true;
     retake.disabled = true;
+    surfaceButtons.forEach((b) => (b.disabled = true));
     startText.textContent = 'STARTING...';
     // The permission questions must start straight from this tap, so they are asked first.
     const access = requestOrientationAccess();
@@ -261,7 +317,7 @@ export function captureScreen(app: App, mode: CaptureMode): HTMLElement {
       frame = requestAnimationFrame(tick);
     } catch (err) {
       releaseCamera();
-      startText.textContent = 'TAP TO TURN ON THE CAMERA';
+      startText.textContent = startPrompt;
       setPhase('start');
       message.textContent = isPermissionError(err)
         ? 'THE CAMERA IS OFF. GROWN-UPS: CLOSE THE APP, OPEN IT AGAIN AND TAP ALLOW.'
@@ -269,7 +325,8 @@ export function captureScreen(app: App, mode: CaptureMode): HTMLElement {
     } finally {
       startButton.disabled = false;
       retake.disabled = false;
-      if (phase === 'start') startText.textContent = 'TAP TO TURN ON THE CAMERA';
+      surfaceButtons.forEach((b) => (b.disabled = false));
+      if (phase === 'start') startText.textContent = startPrompt;
     }
   };
 

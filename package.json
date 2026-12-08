@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
-    "score-audio": "node scripts/score-audio.mts"
+    "score-audio": "node scripts/score-audio.mts",
+    "score-tracks": "node scripts/score-tracks.mts"
   },
   "browserslist": [
     "ios_saf >= 15.6"

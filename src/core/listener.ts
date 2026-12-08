@@ -27,6 +27,7 @@ export type Profile = 'whoop' | 'knock' | 'none';
 export interface EventScore {
   percent: number;
   reasons: string[];
+  marks: ('+' | '?')[];
   /** Short name for the best-matching sound, like WHOOP-LIKE. */
   label: string;
   profile: Profile;
@@ -138,7 +139,7 @@ function measure(frames: FrameFeatures[]): Measures {
   };
 }
 
-const NONE: EventScore = { percent: 2, reasons: [], label: 'JUST NOISE', profile: 'none', durationMs: 0 };
+const NONE: EventScore = { percent: 2, reasons: [], marks: [], label: 'JUST NOISE', profile: 'none', durationMs: 0 };
 
 /** Scores the frames of one sound event. `floorDb` is the background noise level around it. */
 export function scoreEvent(frames: FrameFeatures[], floorDb: number): EventScore {
@@ -209,9 +210,9 @@ export function scoreEvent(frames: FrameFeatures[], floorDb: number): EventScore
   const knock = combine(knockTraits, knockWeights, ruleOuts);
   const best = knock.percent > whoop.percent ? { ...knock, profile: 'knock' as const, label: 'KNOCK-LIKE' } : { ...whoop, profile: 'whoop' as const, label: 'WHOOP-LIKE' };
   if (best.percent < NAMED_PERCENT) {
-    return { percent: best.percent, reasons: best.reasons, label: 'JUST NOISE', profile: 'none', durationMs: m.durationMs };
+    return { percent: best.percent, reasons: best.reasons, marks: best.marks, label: 'JUST NOISE', profile: 'none', durationMs: m.durationMs };
   }
-  return { percent: best.percent, reasons: best.reasons, label: best.label, profile: best.profile, durationMs: m.durationMs };
+  return { percent: best.percent, reasons: best.reasons, marks: best.marks, label: best.label, profile: best.profile, durationMs: m.durationMs };
 }
 
 /** Watches the frames go by, tracks the background level and reports each finished event. */
