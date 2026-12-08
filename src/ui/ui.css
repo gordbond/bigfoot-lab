@@ -1704,3 +1704,55 @@ html {
     animation: none;
   }
 }
+
+/* ---- export and housekeeping (grown-ups) ---- */
+.lab-export-screen {
+  align-items: center;
+}
+
+.lab-export-screen > * {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.lab-export-section {
+  margin: 1rem 1rem 0;
+  padding: 0.9rem;
+  border: 3px solid #1d3328;
+  background: var(--panel);
+}
+
+.lab-export-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.7rem;
+  font-weight: normal;
+  color: var(--green);
+}
+
+.lab-export-sum {
+  margin: 0.4rem 0;
+  font-size: 0.55rem;
+  line-height: 1.8;
+  color: var(--cream);
+}
+
+.lab-export-warn {
+  margin: 0.6rem 0;
+  font-size: 0.55rem;
+  line-height: 1.8;
+  color: var(--orange);
+}
+
+.lab-export-btn {
+  width: 100%;
+  min-height: 3.6rem;
+  margin: 0.4rem 0;
+  font-size: 0.6rem;
+  text-align: center;
+}
+
+.lab-export-delete {
+  margin-top: 1rem;
+  padding-top: 0.6rem;
+  border-top: 2px solid #1d3328;
+}

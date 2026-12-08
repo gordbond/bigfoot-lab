@@ -7,6 +7,8 @@ export default defineConfig({
   build: {
     target: 'safari15',
     sourcemap: false,
+    // One bundle and no preload links, so Vite's preload helper (which contains a fetch call) is not needed.
+    modulePreload: false,
   },
   test: {
     environment: 'node',

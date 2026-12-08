@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "score-audio": "node scripts/score-audio.mts",
     "score-tracks": "node scripts/score-tracks.mts",
-    "score-habitat": "node scripts/score-habitat.mts"
+    "score-habitat": "node scripts/score-habitat.mts",
+    "check:security": "node scripts/check-security.mts"
   },
   "browserslist": [
     "ios_saf >= 15.6"

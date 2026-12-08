@@ -2,6 +2,7 @@ import { DEFAULT_SETTINGS, type Settings } from '../core/settings';
 import { loadSettings, saveSettings } from '../platform/store';
 import { watchForUpdate } from '../platform/update';
 import { compassScreen } from './compass';
+import { exportScreen } from './export';
 import { habitatScreen } from './habitat';
 import { listenScreen } from './listen';
 import { printsScreen, trackScreen } from './track';
@@ -13,7 +14,6 @@ import {
   homeScreen,
   settingsScreen,
   setupScreen,
-  soonScreen,
   type App,
   type ScreenId,
 } from './screens';
@@ -33,7 +33,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       await saveSettings(settings);
       app.settings = settings;
     },
-    go(screen, arg) {
+    go(screen) {
       // A new version is picked up the next time he lands on Home.
       if (screen === 'home' && updateReady) {
         window.location.reload();
@@ -48,12 +48,12 @@ export async function startApp(root: HTMLElement): Promise<void> {
         home: () => homeScreen(app),
         gate: () => gateScreen(app),
         settings: () => settingsScreen(app),
-        soon: () => soonScreen(app, arg),
         check: () => checkScreen(app),
         compass: () => compassScreen(app),
         notes: () => notesScreen(app),
         listen: () => listenScreen(app),
         habitat: () => habitatScreen(app),
+        export: () => exportScreen(app),
         track: () => trackScreen(app),
         prints: () => printsScreen(app),
       };

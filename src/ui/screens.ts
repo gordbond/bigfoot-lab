@@ -4,13 +4,13 @@ import { el } from './dom';
 import { setFpsVisible } from './fps';
 import { compassIcon, creatureArt, footprintIcon, listenIcon, micIcon, treeIcon } from './icons';
 
-export type ScreenId = 'boot' | 'setup' | 'home' | 'gate' | 'settings' | 'soon' | 'check' | 'compass' | 'notes' | 'listen' | 'track' | 'prints' | 'habitat';
+export type ScreenId = 'boot' | 'setup' | 'home' | 'gate' | 'settings' | 'check' | 'compass' | 'notes' | 'listen' | 'track' | 'prints' | 'habitat' | 'export';
 
 export interface App {
   settings: Settings;
   firstRun: boolean;
   fpsOn: boolean;
-  go(screen: ScreenId, arg?: string): void;
+  go(screen: ScreenId): void;
   /** Runs when the current screen is replaced (stops timers). */
   onLeave(fn: () => void): void;
   save(settings: Settings): Promise<void>;
@@ -120,12 +120,6 @@ export function homeScreen(app: App): HTMLElement {
   return screen;
 }
 
-export function soonScreen(app: App, title = ''): HTMLElement {
-  const screen = el('div', 'lab-screen lab-plain');
-  screen.append(bar(title), el('p', 'lab-big', 'COMING SOON'), button('BACK', 'dim', () => app.go('home')));
-  return screen;
-}
-
 function field(
   id: string,
   label: string,
@@ -216,7 +210,7 @@ export function settingsScreen(app: App): HTMLElement {
   screen.append(
     bar('SETTINGS', close),
     ...settingsForm(app, 'SAVE', () => app.go('home')),
-    button('EXPORT', 'dim', () => app.go('soon', 'EXPORT')),
+    button('EXPORT AND DELETE', 'dim', () => app.go('export')),
     speed,
     button('DEVICE CHECK', 'dim', () => app.go('check')),
   );
