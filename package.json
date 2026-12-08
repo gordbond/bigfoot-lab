@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "score-audio": "node scripts/score-audio.mts"
   },
   "browserslist": [
     "ios_saf >= 15.6"

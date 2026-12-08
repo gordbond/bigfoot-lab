@@ -961,3 +961,216 @@ html {
     animation: none;
   }
 }
+
+/* ---- listening device ---- */
+.lab-listen {
+  align-items: center;
+}
+
+.lab-listen > .lab-bar {
+  align-self: stretch;
+  width: 100%;
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.lab-bar-cyan {
+  border-bottom-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.lab-armed {
+  margin-left: auto;
+  margin-right: 0.5rem;
+  color: var(--red);
+  font-size: 0.6rem;
+  animation: lab-blink-armed 1.2s steps(2, jump-none) infinite;
+}
+
+.lab-armed[hidden] {
+  display: none;
+}
+
+.lab-armed::before {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.4rem;
+  background: var(--red);
+}
+
+.lab-spec {
+  flex: none;
+  width: calc(100% - 2rem);
+  max-width: 32rem;
+  height: 8rem;
+  margin-top: 0.8rem;
+  border: 3px solid var(--cyan);
+  background: #050d0b;
+}
+
+.lab-wave2 {
+  flex: none;
+  width: calc(100% - 2rem);
+  max-width: 32rem;
+  height: 2.6rem;
+  margin-top: 0.6rem;
+}
+
+.lab-listen-mid {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: calc(100% - 2rem);
+  max-width: 32rem;
+  margin-top: 0.6rem;
+}
+
+.lab-radar {
+  position: relative;
+  flex: none;
+  width: 8rem;
+  height: 8rem;
+  border: 3px solid #2f7a3a;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 22%, rgba(47, 122, 58, 0.5) 22% 24%, transparent 24% 48%, rgba(47, 122, 58, 0.5) 48% 50%, transparent 50% 74%, rgba(47, 122, 58, 0.5) 74% 76%, transparent 76%),
+    linear-gradient(rgba(47, 122, 58, 0.5), rgba(47, 122, 58, 0.5)) center / 2px 100% no-repeat,
+    linear-gradient(rgba(47, 122, 58, 0.5), rgba(47, 122, 58, 0.5)) center / 100% 2px no-repeat,
+    #08130e;
+  overflow: hidden;
+}
+
+/* The sweep is decoration only: the phone cannot tell which way a sound came from. */
+.lab-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(from 0deg, rgba(143, 209, 79, 0.55), rgba(143, 209, 79, 0) 25%, transparent 25%);
+  opacity: 0;
+}
+
+.lab-radar.on .lab-sweep {
+  opacity: 1;
+  animation: lab-sweep 4s linear infinite;
+}
+
+.lab-dial-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-dial-percent {
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.lab-dial-label {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.lab-dial-verdict {
+  margin-top: 0.5rem;
+  font-size: 0.5rem;
+  line-height: 1.7;
+  color: var(--green);
+}
+
+.lab-hit .lab-dial-percent {
+  color: var(--orange);
+}
+
+.lab-reasons {
+  flex: none;
+  width: calc(100% - 2rem);
+  max-width: 32rem;
+  min-height: 4.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.55rem;
+  line-height: 1.9;
+}
+
+.lab-reasons li::before {
+  content: '+ ';
+  color: var(--green);
+}
+
+.lab-clip-chip {
+  flex: none;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  border: 3px solid var(--green);
+  color: var(--green);
+  font-size: 0.6rem;
+}
+
+.lab-clip-chip[hidden] {
+  display: none;
+}
+
+.lab-listen-msg {
+  flex: none;
+  min-height: 2rem;
+  margin: 0.4rem 1.25rem 0;
+  text-align: center;
+  font-size: 0.5rem;
+  line-height: 1.8;
+}
+
+.lab-listen-btn {
+  flex: none;
+  margin-top: auto;
+  margin-bottom: 1rem;
+  max-width: 30rem;
+}
+
+.lab-btn.red {
+  background: var(--red);
+  color: #fff;
+}
+
+@keyframes lab-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lab-blink-armed {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (orientation: landscape) {
+  .lab-spec {
+    height: 5rem;
+  }
+
+  .lab-radar {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .lab-reasons {
+    min-height: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-radar.on .lab-sweep,
+  .lab-armed {
+    animation: none;
+  }
+}

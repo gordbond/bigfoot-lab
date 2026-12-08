@@ -4,7 +4,7 @@ import { el } from './dom';
 import { setFpsVisible } from './fps';
 import { compassIcon, creatureArt, footprintIcon, listenIcon, micIcon, treeIcon } from './icons';
 
-export type ScreenId = 'boot' | 'setup' | 'home' | 'gate' | 'settings' | 'soon' | 'check' | 'compass' | 'notes';
+export type ScreenId = 'boot' | 'setup' | 'home' | 'gate' | 'settings' | 'soon' | 'check' | 'compass' | 'notes' | 'listen';
 
 export interface App {
   settings: Settings;
@@ -108,7 +108,7 @@ export function homeScreen(app: App): HTMLElement {
   const soon = (title: string) => () => app.go('soon', title);
   grid.append(
     tile('TRACK SCANNER', 'orange', footprintIcon(), soon('TRACK SCANNER')),
-    tile('LISTEN', 'cyan', listenIcon(), soon('LISTEN')),
+    tile('LISTEN', 'cyan', listenIcon(), () => app.go('listen')),
     tile('HABITAT CAMERA', 'green', treeIcon(), soon('HABITAT CAMERA')),
     tile('COMPASS', 'red', compassIcon(), () => app.go('compass')),
   );
