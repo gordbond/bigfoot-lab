@@ -4,7 +4,7 @@ import { el } from './dom';
 import { setFpsVisible } from './fps';
 import { compassIcon, creatureArt, footprintIcon, listenIcon, micIcon, treeIcon } from './icons';
 
-export type ScreenId = 'boot' | 'setup' | 'home' | 'gate' | 'settings' | 'soon' | 'check' | 'compass';
+export type ScreenId = 'boot' | 'setup' | 'home' | 'gate' | 'settings' | 'soon' | 'check' | 'compass' | 'notes';
 
 export interface App {
   settings: Settings;
@@ -115,7 +115,7 @@ export function homeScreen(app: App): HTMLElement {
   const note = el('button', 'lab-note');
   note.type = 'button';
   note.append(micIcon(), el('span', undefined, 'NOTE'));
-  note.addEventListener('click', soon('NOTE'));
+  note.addEventListener('click', () => app.go('notes'));
 
   screen.append(bar(name, clock), grid, note);
   return screen;

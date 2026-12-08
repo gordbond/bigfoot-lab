@@ -2,6 +2,7 @@ import { DEFAULT_SETTINGS, type Settings } from '../core/settings';
 import { loadSettings, saveSettings } from '../platform/store';
 import { watchForUpdate } from '../platform/update';
 import { compassScreen } from './compass';
+import { notesScreen } from './notes';
 import {
   bootScreen,
   checkScreen,
@@ -47,6 +48,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
         soon: () => soonScreen(app, arg),
         check: () => checkScreen(app),
         compass: () => compassScreen(app),
+        notes: () => notesScreen(app),
       };
       root.replaceChildren(builders[screen]());
     },

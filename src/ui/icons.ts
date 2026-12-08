@@ -55,3 +55,9 @@ export const creatureArt = (): SVGSVGElement =>
     14,
     { k: '#0f2a1c', e: ORANGE },
   );
+
+export const playIcon = (): SVGSVGElement =>
+  pixelArt(['k.......', 'kkk.....', 'kkkkk...', 'kkkkkkk.', 'kkkkkkk.', 'kkkkk...', 'kkk.....', 'k.......'], 5, { k: '#06100c' });
+
+export const stopIcon = (colour = '#06100c'): SVGSVGElement =>
+  pixelArt(['kkkkkk', 'kkkkkk', 'kkkkkk', 'kkkkkk', 'kkkkkk', 'kkkkkk'], 5, { k: colour });

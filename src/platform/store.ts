@@ -1,21 +1,9 @@
 // Settings are kept in IndexedDB (the same place photos and notes will go).
 import { DEFAULT_SETTINGS, normalizeSettings, type Settings } from '../core/settings';
+import { openDb } from './db';
 
-const DB_NAME = 'bigfoot-lab';
 const STORE = 'settings';
 const KEY = 'settings';
-
-function openDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
-    request.onupgradeneeded = () => {
-      request.result.createObjectStore(STORE);
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error('Could not open storage'));
-    request.onblocked = () => reject(new Error('Storage is blocked by another tab'));
-  });
-}
 
 /** Resolves to null when nothing has been saved yet (first run). */
 export async function loadSettings(): Promise<Settings | null> {
